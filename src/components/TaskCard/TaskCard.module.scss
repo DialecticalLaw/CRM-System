@@ -9,14 +9,8 @@
   cursor: grab;
 
   &:hover {
-    .openBtn,
-    .deleteBtn {
+    .buttonsWrapper {
       opacity: 1;
-      background-color: transparent;
-
-      &:hover {
-        opacity: 0.6;
-      }
     }
   }
 
@@ -27,7 +21,6 @@
 
 .id,
 .desc {
-  font-size: 1.3rem;
   color: var(--color-text-secondary);
 }
 
@@ -41,17 +34,9 @@
 .buttonsWrapper {
   display: flex;
   justify-content: flex-end;
+  gap: 0.5rem;
   width: 100%;
   margin-top: 1rem;
-}
-
-.openBtn,
-.deleteBtn {
   opacity: 0;
-  background-color: transparent;
-  color: var(--color-accent);
-}
-
-.deleteBtn {
-  color: var(--color-danger);
+  transition: 0.2s;
 }

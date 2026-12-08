@@ -35,7 +35,7 @@ export function DeleteTaskModal({
         <p>Это действие нельзя отменить</p>
         <div className={styles.buttonsWrapper}>
           <Button
-            classNames={[styles.cancelBtn]}
+            variant="secondary"
             onClick={() => {
               setTaskIdToDelete(null);
             }}
@@ -54,7 +54,7 @@ export function DeleteTaskModal({
               setTaskIdToDelete(null);
               setTaskDetails(null);
             }}
-            classNames={[styles.deleteBtn]}
+            variant="danger"
           >
             Удалить
           </Button>

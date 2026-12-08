@@ -158,13 +158,15 @@ export function TaskModal({
 
         <div className={styles.buttonsWrapper}>
           <Button
-            classNames={[styles.cancelBtn]}
+            variant="secondary"
             type="reset"
             onClick={() => handleCancel()}
           >
             Отмена
           </Button>
-          <Button type="submit">Создать</Button>
+          <Button variant="primary" type="submit">
+            Создать
+          </Button>
         </div>
       </div>
     </form>

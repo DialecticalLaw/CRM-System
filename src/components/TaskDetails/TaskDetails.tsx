@@ -71,6 +71,7 @@ export function TaskDetails({
 
           <div className={styles.buttonsWrapper}>
             <Button
+              variant="primary"
               onClick={() => {
                 setTaskToEdit({
                   title: details.title,
@@ -85,7 +86,7 @@ export function TaskDetails({
               Редактировать
             </Button>
             <Button
-              classNames={[styles.deleteBtn]}
+              variant="danger"
               onClick={() => setTaskIdToDelete(details.id)}
             >
               Удалить

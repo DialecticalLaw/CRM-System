@@ -1,22 +1,21 @@
-import type { ReactNode } from "react";
+import type { ComponentProps } from "react";
 import styles from "./Button.module.scss";
 
+type ButtonProps = Omit<ComponentProps<"button">, "className"> & {
+  variant: "primary" | "secondary" | "danger";
+};
+
 export function Button({
+  variant,
+  type = "button",
   children,
-  onClick,
-  classNames,
-  type,
-}: {
-  children: ReactNode;
-  onClick?: () => void;
-  classNames?: string[];
-  type?: "submit" | "button" | "reset";
-}) {
+  ...props
+}: ButtonProps) {
   return (
     <button
+      {...props}
       type={type}
-      className={`${styles.btn} ${classNames?.join(" ")}`}
-      onClick={onClick}
+      className={`${styles.btn} ${styles[variant]}`}
     >
       {children}
     </button>

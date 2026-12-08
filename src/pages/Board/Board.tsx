@@ -30,7 +30,9 @@ export function Board() {
     <div className={styles.wrapper}>
       <div className={styles.topWrapper}>
         <h2 className={styles.title}>Доска CRM</h2>
-        <Button onClick={() => setIsTaskModalActive(true)}>+ Создать</Button>
+        <Button variant="primary" onClick={() => setIsTaskModalActive(true)}>
+          + Создать
+        </Button>
       </div>
 
       <div className={styles.hr} />

@@ -31,16 +31,10 @@ export function TaskCard({
       <p className={styles.desc}>{data.description || "Без описания"}</p>
 
       <div className={styles.buttonsWrapper}>
-        <Button
-          classNames={[styles.openBtn]}
-          onClick={() => setTaskDetails(data)}
-        >
+        <Button variant="primary" onClick={() => setTaskDetails(data)}>
           Открыть
         </Button>
-        <Button
-          classNames={[styles.deleteBtn]}
-          onClick={() => setTaskIdToDelete(data.id)}
-        >
+        <Button variant="danger" onClick={() => setTaskIdToDelete(data.id)}>
           Удалить
         </Button>
       </div>

@@ -57,13 +57,4 @@
   display: flex;
   justify-content: flex-end;
   gap: 1rem;
-  & .cancelBtn {
-    background-color: transparent;
-    color: #000000;
-    &:hover,
-    &:active {
-      background-color: transparent;
-      opacity: 0.6;
-    }
-  }
 }
