@@ -1,0 +1,42 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  background-color: var(--color-bg);
+  box-shadow: var(--box-shadow);
+  cursor: grab;
+
+  &:hover {
+    .buttonsWrapper {
+      opacity: 1;
+    }
+  }
+
+  &.dragging {
+    opacity: 0.4;
+  }
+}
+
+.id,
+.desc {
+  color: var(--color-text-secondary);
+}
+
+.desc,
+.title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.buttonsWrapper {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  width: 100%;
+  margin-top: 1rem;
+  opacity: 0;
+  transition: 0.2s;
+}

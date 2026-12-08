@@ -1,0 +1,51 @@
+.btn {
+  padding: 0.5rem 1.2rem;
+  border-radius: 0.5rem;
+  outline: none;
+  border: none;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.primary {
+  color: #ffffff;
+  background-color: var(--color-accent);
+
+  &:hover {
+    background-color: var(--color-accent-hover);
+  }
+
+  &:active {
+    background-color: var(--color-accent-active);
+  }
+}
+
+.secondary {
+  background-color: transparent;
+  color: #000000;
+
+  &:hover {
+    opacity: 0.8;
+    background-color: transparent;
+  }
+  &:active {
+    opacity: 0.6;
+    background-color: transparent;
+  }
+}
+
+.danger {
+  background-color: var(--color-danger);
+  color: #ffffff;
+
+  &:hover {
+    opacity: 0.8;
+    color: #ffffff;
+    background-color: var(--color-danger);
+  }
+  &:active {
+    opacity: 0.6;
+    color: #ffffff;
+    background-color: var(--color-danger);
+  }
+}
