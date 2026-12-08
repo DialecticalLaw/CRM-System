@@ -1,40 +1,30 @@
 import styles from "./Textarea.module.scss";
 
-export function Textarea({
-  onChange,
-  value,
-  rows,
-  name,
-  label,
-  placeholder,
-  required,
-}: {
-  onChange: (
-    e: React.ChangeEvent<
-      HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
-    >,
-  ) => void;
-  value: string;
-  rows: number;
+type TextareaProps = React.ComponentPropsWithoutRef<"textarea"> & {
   name: string;
-  placeholder?: string;
   label: string;
-  required?: boolean;
-}) {
+};
+
+export function Textarea({
+  label,
+  name,
+  id,
+  required,
+  className,
+  ...props
+}: TextareaProps) {
   return (
     <div>
-      <label className={styles.label} htmlFor={name}>
+      <label className={styles.label} htmlFor={id ?? name}>
         <span className={styles.required}>{required ? "*" : ""}</span>&nbsp;
         {label}
       </label>
       <textarea
-        id={name}
+        {...props}
+        id={id ?? name}
         name={name}
-        onChange={onChange}
-        value={value}
-        placeholder={placeholder || ""}
-        className={styles.textarea}
-        rows={rows}
+        required={required}
+        className={`${styles.textarea} ${className ?? ""}`}
       />
     </div>
   );
