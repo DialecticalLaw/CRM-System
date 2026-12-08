@@ -1,8 +1,7 @@
 import { Button } from "../ui/Button/Button";
 import styles from "./DeleteTaskModal.module.scss";
-import { deleteTask } from "../../api/deleteTask";
-import { getTasks } from "../../api/getTasks";
 import type { Task, TaskListResponse } from "../../types";
+import { deleteTask, getTasks } from "../../api/tasks";
 
 export function DeleteTaskModal({
   taskIdToDelete,

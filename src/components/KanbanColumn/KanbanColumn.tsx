@@ -1,10 +1,9 @@
 import { useState } from "react";
 import { TaskCard } from "../TaskCard/TaskCard";
 import styles from "./KanbanColumn.module.scss";
-import { getTasks } from "../../api/getTasks";
 import { isTask } from "../../helpers/isTask";
-import { editTask } from "../../api/editTask";
 import type { Task, TaskListResponse, TaskStatus } from "../../types";
+import { editTask, getTasks } from "../../api/tasks";
 
 export function KanbanColumn({
   statusData,

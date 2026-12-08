@@ -6,10 +6,7 @@ import { Select } from "../ui/inputs/Select/Select";
 import { DateSelect } from "../ui/inputs/DateSelect/DateSelect";
 import { localToUtc } from "../../helpers/date";
 import { Button } from "../ui/Button/Button";
-import { createTask } from "../../api/createTask";
-import { getTasks } from "../../api/getTasks";
 import { ValidationError } from "../ui/ValidationError/ValidationError";
-import { editTask } from "../../api/editTask";
 import { TASK_STATUSES } from "../../api/constants";
 import type {
   TaskDataForSubmit,
@@ -17,6 +14,7 @@ import type {
   TaskListResponse,
   TaskStatus,
 } from "../../types";
+import { createTask, editTask, getTasks } from "../../api/tasks";
 
 const minTitleLength = 4;
 const maxTitleLength = 64;
