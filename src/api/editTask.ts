@@ -6,8 +6,9 @@ export async function editTask(
   id: number,
 ): Promise<Task | Error> {
   try {
-    const editedTask: Response = await fetch(`${tasksBaseUrl}${id}`, {
+    const editedTask: Response = await fetch(`${tasksBaseUrl}/${id}`, {
       method: "PUT",
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
     });
     return await editedTask.json();
