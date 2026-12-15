@@ -5,14 +5,14 @@ import type { Task } from "../../types";
 
 export function TaskCard({
   data,
-  setTaskIdToDelete,
-  setTaskDetails,
   setDraggedTask,
+  onOpen,
+  onDelete,
 }: {
   data: Task;
-  setTaskIdToDelete: React.Dispatch<React.SetStateAction<number | null>>;
-  setTaskDetails: React.Dispatch<React.SetStateAction<Task | null>>;
   setDraggedTask: React.Dispatch<React.SetStateAction<Task | null>>;
+  onOpen: (taskId: number) => void;
+  onDelete: (taskId: number) => void;
 }) {
   const [isDragging, setIsDragging] = useState(false);
 
@@ -29,11 +29,11 @@ export function TaskCard({
   }
 
   function handleOpen() {
-    setTaskDetails(data);
+    onOpen(data.id);
   }
 
   function handleDelete() {
-    setTaskIdToDelete(data.id);
+    onDelete(data.id);
   }
 
   return (

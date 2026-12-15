@@ -1,27 +1,27 @@
 import { useState } from "react";
 import { TaskCard } from "../TaskCard/TaskCard";
 import styles from "./KanbanColumn.module.scss";
-import { editTask, getTasks } from "../../api/tasks";
+import { editTask } from "../../api/tasks";
 import type { Task, TaskListResponse, TaskStatus } from "../../types";
 
 export function KanbanColumn({
   statusData,
-  setTaskIdToDelete,
-  setTaskDetails,
-  setTasks,
   tasks,
   filteredTasks,
   draggedTask,
   setDraggedTask,
+  onOpenTask,
+  onDeleteTask,
+  refreshTasks,
 }: {
   statusData: { label: string; value: TaskStatus };
-  setTaskIdToDelete: React.Dispatch<React.SetStateAction<number | null>>;
-  setTaskDetails: React.Dispatch<React.SetStateAction<Task | null>>;
-  setTasks: React.Dispatch<React.SetStateAction<TaskListResponse | null>>;
   tasks: TaskListResponse | null;
   filteredTasks?: Task[];
   draggedTask: Task | null;
   setDraggedTask: React.Dispatch<React.SetStateAction<Task | null>>;
+  onOpenTask: (taskId: number) => void;
+  onDeleteTask: (taskId: number) => void;
+  refreshTasks: () => Promise<void>;
 }) {
   const [isOver, setIsOver] = useState(false);
 
@@ -60,12 +60,7 @@ export function KanbanColumn({
       return;
     }
 
-    const updatedList = await getTasks();
-    if (updatedList instanceof Error) {
-      alert(updatedList.message);
-      return;
-    }
-    setTasks(updatedList);
+    await refreshTasks();
   }
 
   return (
@@ -85,9 +80,9 @@ export function KanbanColumn({
         <TaskCard
           key={task.id}
           data={task}
-          setTaskDetails={setTaskDetails}
-          setTaskIdToDelete={setTaskIdToDelete}
           setDraggedTask={setDraggedTask}
+          onOpen={onOpenTask}
+          onDelete={onDeleteTask}
         />
       ))}
     </div>

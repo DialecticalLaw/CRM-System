@@ -6,14 +6,14 @@ import type { Task, TaskListResponse } from "../../types";
 
 export function KanbanBoard({
   tasks,
-  setTasks,
-  setTaskIdToDelete,
-  setTaskDetails,
+  onOpenTask,
+  onDeleteTask,
+  refreshTasks,
 }: {
   tasks: TaskListResponse | null;
-  setTasks: React.Dispatch<React.SetStateAction<TaskListResponse | null>>;
-  setTaskIdToDelete: React.Dispatch<React.SetStateAction<number | null>>;
-  setTaskDetails: React.Dispatch<React.SetStateAction<Task | null>>;
+  onOpenTask: (taskId: number) => void;
+  onDeleteTask: (taskId: number) => void;
+  refreshTasks: () => Promise<void>;
 }) {
   const [draggedTask, setDraggedTask] = useState<Task | null>(null);
 
@@ -28,12 +28,12 @@ export function KanbanBoard({
             key={statusData.value}
             tasks={tasks}
             statusData={statusData}
-            setTaskDetails={setTaskDetails}
-            setTaskIdToDelete={setTaskIdToDelete}
-            setTasks={setTasks}
             filteredTasks={filteredTasks}
             draggedTask={draggedTask}
             setDraggedTask={setDraggedTask}
+            onOpenTask={onOpenTask}
+            onDeleteTask={onDeleteTask}
+            refreshTasks={refreshTasks}
           />
         );
       })}
