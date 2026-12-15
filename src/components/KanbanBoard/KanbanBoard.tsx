@@ -1,3 +1,4 @@
+import { useState } from "react";
 import styles from "./KanbanBoard.module.scss";
 import { KanbanColumn } from "../KanbanColumn/KanbanColumn";
 import { TASK_STATUSES } from "../../api/constants";
@@ -14,6 +15,8 @@ export function KanbanBoard({
   setTaskIdToDelete: React.Dispatch<React.SetStateAction<number | null>>;
   setTaskDetails: React.Dispatch<React.SetStateAction<Task | null>>;
 }) {
+  const [draggedTask, setDraggedTask] = useState<Task | null>(null);
+
   return (
     <div className={styles.wrapper}>
       {TASK_STATUSES.map((statusData) => {
@@ -29,6 +32,8 @@ export function KanbanBoard({
             setTaskIdToDelete={setTaskIdToDelete}
             setTasks={setTasks}
             filteredTasks={filteredTasks}
+            draggedTask={draggedTask}
+            setDraggedTask={setDraggedTask}
           />
         );
       })}

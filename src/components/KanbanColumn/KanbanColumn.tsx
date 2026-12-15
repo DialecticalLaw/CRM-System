@@ -1,9 +1,8 @@
 import { useState } from "react";
 import { TaskCard } from "../TaskCard/TaskCard";
 import styles from "./KanbanColumn.module.scss";
-import { isTask } from "../../helpers/isTask";
-import type { Task, TaskListResponse, TaskStatus } from "../../types";
 import { editTask, getTasks } from "../../api/tasks";
+import type { Task, TaskListResponse, TaskStatus } from "../../types";
 
 export function KanbanColumn({
   statusData,
@@ -12,6 +11,8 @@ export function KanbanColumn({
   setTasks,
   tasks,
   filteredTasks,
+  draggedTask,
+  setDraggedTask,
 }: {
   statusData: { label: string; value: TaskStatus };
   setTaskIdToDelete: React.Dispatch<React.SetStateAction<number | null>>;
@@ -19,30 +20,45 @@ export function KanbanColumn({
   setTasks: React.Dispatch<React.SetStateAction<TaskListResponse | null>>;
   tasks: TaskListResponse | null;
   filteredTasks?: Task[];
+  draggedTask: Task | null;
+  setDraggedTask: React.Dispatch<React.SetStateAction<Task | null>>;
 }) {
-  const [overColumn, setOverColumn] = useState<TaskStatus | null>(null);
+  const [isOver, setIsOver] = useState(false);
 
-  async function handleDrop(
-    e: React.DragEvent<HTMLDivElement>,
-    nextStatus: TaskStatus,
-  ) {
+  function handleDragOver(e: React.DragEvent<HTMLDivElement>) {
     e.preventDefault();
-    setOverColumn(null);
-    const data: unknown = JSON.parse(
-      e.dataTransfer.getData("application/json"),
-    );
-    if (!isTask(data) || data.status === nextStatus) return;
+  }
 
-    await editTask(
+  function handleDragEnter() {
+    setIsOver(true);
+  }
+
+  function handleDragLeave(e: React.DragEvent<HTMLDivElement>) {
+    if (!e.currentTarget.contains(e.relatedTarget as Node)) setIsOver(false);
+  }
+
+  async function handleDrop(e: React.DragEvent<HTMLDivElement>) {
+    e.preventDefault();
+    setIsOver(false);
+
+    const task = draggedTask;
+    setDraggedTask(null);
+    if (!task || task.status === statusData.value) return;
+
+    const editResult = await editTask(
       {
-        executorId: 1,
-        description: data.description,
-        title: data.title,
-        deadline: data.deadline || null,
-        status: nextStatus,
+        title: task.title,
+        description: task.description,
+        deadline: task.deadline || null,
+        executorId: task.executor.id,
+        status: statusData.value,
       },
-      data.id,
+      task.id,
     );
+    if (editResult instanceof Error) {
+      alert(editResult.message);
+      return;
+    }
 
     const updatedList = await getTasks();
     if (updatedList instanceof Error) {
@@ -54,31 +70,26 @@ export function KanbanColumn({
 
   return (
     <div
-      key={statusData.value}
-      className={`${styles.column} ${overColumn === statusData.value ? styles.over : ""}`}
-      onDragOver={(e) => e.preventDefault()}
-      onDragEnter={() => setOverColumn(statusData.value)}
-      onDragLeave={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget as Node))
-          setOverColumn(null);
-      }}
-      onDrop={(e) => handleDrop(e, statusData.value)}
+      className={`${styles.column} ${isOver ? styles.over : ""}`}
+      onDragOver={handleDragOver}
+      onDragEnter={handleDragEnter}
+      onDragLeave={handleDragLeave}
+      onDrop={handleDrop}
     >
       <p className={styles.columnTitle}>
         {statusData.label}&nbsp;&#40;
         {tasks ? tasks.meta.statusCounts[statusData.value] : "?"}
         &#41;
       </p>
-      {filteredTasks?.map((task) => {
-        return (
-          <TaskCard
-            setTaskDetails={setTaskDetails}
-            setTaskIdToDelete={setTaskIdToDelete}
-            key={task.id}
-            data={task}
-          />
-        );
-      })}
+      {filteredTasks?.map((task) => (
+        <TaskCard
+          key={task.id}
+          data={task}
+          setTaskDetails={setTaskDetails}
+          setTaskIdToDelete={setTaskIdToDelete}
+          setDraggedTask={setDraggedTask}
+        />
+      ))}
     </div>
   );
 }
