@@ -12,7 +12,7 @@ export function KanbanColumn({
   setDraggedTask,
   onOpenTask,
   onDeleteTask,
-  refreshTasks,
+  onUpdate,
 }: {
   statusData: { label: string; value: TaskStatus };
   taskCount?: number;
@@ -21,7 +21,7 @@ export function KanbanColumn({
   setDraggedTask: React.Dispatch<React.SetStateAction<Task | null>>;
   onOpenTask: (taskId: number) => void;
   onDeleteTask: (taskId: number) => void;
-  refreshTasks: () => Promise<void>;
+  onUpdate: () => Promise<void>;
 }) {
   const [isOver, setIsOver] = useState(false);
 
@@ -60,7 +60,7 @@ export function KanbanColumn({
       return;
     }
 
-    await refreshTasks();
+    await onUpdate();
   }
 
   return (

@@ -18,12 +18,12 @@ export function KanbanBoard({
   tasks,
   onOpenTask,
   onDeleteTask,
-  refreshTasks,
+  onUpdate,
 }: {
   tasks: TaskListResponse | null;
   onOpenTask: (taskId: number) => void;
   onDeleteTask: (taskId: number) => void;
-  refreshTasks: () => Promise<void>;
+  onUpdate: () => Promise<void>;
 }) {
   const [draggedTask, setDraggedTask] = useState<Task | null>(null);
 
@@ -45,7 +45,7 @@ export function KanbanBoard({
           setDraggedTask={setDraggedTask}
           onOpenTask={onOpenTask}
           onDeleteTask={onDeleteTask}
-          refreshTasks={refreshTasks}
+          onUpdate={onUpdate}
         />
       ))}
     </div>

@@ -39,12 +39,12 @@ export function TaskModal({
   isOpen,
   task,
   onClose,
-  refreshTasks,
+  onUpdate,
 }: {
   isOpen: boolean;
   task: Task | null;
   onClose: () => void;
-  refreshTasks: () => Promise<void>;
+  onUpdate: () => Promise<void>;
 }) {
   const [data, setData] = useState<TaskDataForSubmit>(() =>
     getInitialData(task),
@@ -104,7 +104,7 @@ export function TaskModal({
     }
 
     handleClose();
-    await refreshTasks();
+    await onUpdate();
   }
 
   return (

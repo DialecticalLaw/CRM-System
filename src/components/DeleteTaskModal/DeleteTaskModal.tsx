@@ -7,13 +7,13 @@ export function DeleteTaskModal({
   taskId,
   onClose,
   onDeleted,
-  refreshTasks,
+  onUpdate,
 }: {
   isOpen: boolean;
   taskId: number | null;
   onClose: () => void;
   onDeleted: () => void;
-  refreshTasks: () => Promise<void>;
+  onUpdate: () => Promise<void>;
 }) {
   function handleOverlayClick(e: React.MouseEvent<HTMLDivElement>) {
     if (e.target === e.currentTarget) onClose();
@@ -29,7 +29,7 @@ export function DeleteTaskModal({
     }
 
     onDeleted();
-    await refreshTasks();
+    await onUpdate();
   }
 
   return (
