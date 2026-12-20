@@ -38,7 +38,7 @@ export function KanbanBoard({
       {TASK_STATUSES.map((statusData) => (
         <KanbanColumn
           key={statusData.value}
-          tasks={tasks}
+          taskCount={tasks?.meta.statusCounts[statusData.value]}
           statusData={statusData}
           filteredTasks={tasksByStatus.get(statusData.value)}
           draggedTask={draggedTask}

@@ -2,11 +2,11 @@ import { useState } from "react";
 import { TaskCard } from "../TaskCard/TaskCard";
 import styles from "./KanbanColumn.module.scss";
 import { editTask } from "../../api/tasks";
-import type { Task, TaskListResponse, TaskStatus } from "../../types";
+import type { Task, TaskStatus } from "../../types";
 
 export function KanbanColumn({
   statusData,
-  tasks,
+  taskCount,
   filteredTasks,
   draggedTask,
   setDraggedTask,
@@ -15,7 +15,7 @@ export function KanbanColumn({
   refreshTasks,
 }: {
   statusData: { label: string; value: TaskStatus };
-  tasks: TaskListResponse | null;
+  taskCount?: number;
   filteredTasks?: Task[];
   draggedTask: Task | null;
   setDraggedTask: React.Dispatch<React.SetStateAction<Task | null>>;
@@ -72,9 +72,7 @@ export function KanbanColumn({
       onDrop={handleDrop}
     >
       <p className={styles.columnTitle}>
-        {statusData.label}&nbsp;&#40;
-        {tasks ? tasks.meta.statusCounts[statusData.value] : "?"}
-        &#41;
+        {statusData.label}&nbsp;&#40;{taskCount ?? "?"}&#41;
       </p>
       {filteredTasks?.map((task) => (
         <TaskCard
